@@ -890,34 +890,34 @@ a {
   z-index: -1;
 }
 .banner__photo--a {
-  width: clamp(200px, 22vw, 340px);
+  width: clamp(160px, 17vw, 270px);
   top: 9%;
   left: 6%;
-  transform: rotate(-5deg);
+  transform: rotate(-4deg);
 }
 .banner__photo--b {
-  width: clamp(220px, 24vw, 360px);
-  top: 26%;
-  right: 7%;
+  width: clamp(160px, 17vw, 270px);
+  top: 9%;
+  right: 6%;
   transform: rotate(4deg);
 }
 .banner__photo--c {
-  width: clamp(170px, 17vw, 270px);
-  bottom: 9%;
-  left: 13%;
+  width: clamp(160px, 17vw, 270px);
+  bottom: 12%;
+  left: 6%;
   transform: rotate(3deg);
 }
 .banner__photo--d {
-  width: clamp(190px, 19vw, 290px);
-  bottom: 13%;
-  right: 13%;
-  transform: rotate(-4deg);
+  width: clamp(160px, 17vw, 270px);
+  bottom: 12%;
+  right: 6%;
+  transform: rotate(-3deg);
 }
 .banner__photo--e {
   width: clamp(150px, 15vw, 230px);
-  top: 13%;
-  left: 45%;
-  transform: rotate(2deg);
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1deg);
 }
 .banner__overlay {
   position: relative;
@@ -971,12 +971,12 @@ a {
 }
 @media (max-width: 760px) {
   .banner__photo--c,
-  .banner__photo--d,
-  .banner__photo--e {
+  .banner__photo--d {
     display: none;
   }
-  .banner__photo--a { width: 46vw; top: 12%; left: 4%; }
-  .banner__photo--b { width: 50vw; top: 40%; right: 4%; }
+  .banner__photo--a { width: 44vw; top: 14%; left: 3%; }
+  .banner__photo--b { width: 46vw; top: 40%; right: 3%; }
+  .banner__photo--e { width: 34vw; top: 7%; left: 50%; transform: translateX(-50%) rotate(-1deg); }
 }
 
 /* ============================================================

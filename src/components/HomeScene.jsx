@@ -1,11 +1,44 @@
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Float } from "@react-three/drei";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 
 function Presence({ progressRef, reduced }) {
   const group = useRef();
   const dust = useRef();
+  const { gl } = useThree();
+  const drag = useRef({ active: false, x: 0, y: 0, rx: 0, ry: 0 });
+
+  useEffect(() => {
+    const el = gl.domElement;
+    el.style.cursor = "grab";
+    const down = (e) => {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      drag.current.active = true;
+      drag.current.x = e.clientX;
+      drag.current.y = e.clientY;
+      el.style.cursor = "grabbing";
+    };
+    const move = (e) => {
+      if (!drag.current.active) return;
+      drag.current.ry += (e.clientX - drag.current.x) * 0.01;
+      drag.current.rx += (e.clientY - drag.current.y) * 0.01;
+      drag.current.x = e.clientX;
+      drag.current.y = e.clientY;
+    };
+    const up = () => {
+      drag.current.active = false;
+      el.style.cursor = "grab";
+    };
+    el.addEventListener("pointerdown", down);
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    return () => {
+      el.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+    };
+  }, [gl]);
 
   const positions = useMemo(() => {
     const count = 900;
@@ -26,9 +59,14 @@ function Presence({ progressRef, reduced }) {
   useFrame((state, delta) => {
     const p = progressRef.current || 0;
     const t = reduced ? 0 : state.clock.elapsedTime;
+    const px = state.pointer.x || 0;
+    const py = state.pointer.y || 0;
     if (group.current) {
-      group.current.rotation.y = p * Math.PI * 2.2 + t * 0.08;
-      group.current.rotation.z = p * 0.5 + Math.sin(t * 0.15) * 0.05;
+      const targetY =
+        p * Math.PI * 2.2 + t * 0.15 + drag.current.ry + px * 0.4;
+      const targetX = drag.current.rx + py * 0.2;
+      group.current.rotation.y += (targetY - group.current.rotation.y) * 0.08;
+      group.current.rotation.x += (targetX - group.current.rotation.x) * 0.08;
       group.current.scale.setScalar(0.92 + p * 0.42);
     }
     if (dust.current) dust.current.rotation.y -= delta * 0.015;

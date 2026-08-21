@@ -80,19 +80,19 @@ export default function Home() {
       <section className="banner" id="top">
         <div className="banner__collage" aria-hidden="true">
           <figure className="banner__photo banner__photo--a">
-            <img src="/images/opt/hero.jpg" alt="" loading="eager" width="2000" height="1333" />
+            <img src="/images/opt/2286395.webp" alt="" loading="eager" width="900" height="1200" />
           </figure>
           <figure className="banner__photo banner__photo--b">
-            <img src="/images/opt/prologue.jpg" alt="" loading="lazy" width="1100" height="1467" />
+            <img src="/images/opt/3c090ad11d82e9f63225c6fd183464e7.webp" alt="" loading="lazy" width="900" height="1200" />
           </figure>
           <figure className="banner__photo banner__photo--c">
-            <img src="/images/opt/gal-portrait-1.jpg" alt="" loading="lazy" width="900" height="1200" />
+            <img src="/images/opt/eeb0db2b0043c5aea0dd1f1477f2d6b8.webp" alt="" loading="lazy" width="900" height="1200" />
           </figure>
           <figure className="banner__photo banner__photo--d">
-            <img src="/images/opt/gal-a.jpg" alt="" loading="lazy" width="880" height="1100" />
+            <img src="/images/opt/f276641c1a456b30e35466eaf9ed4441.webp" alt="" loading="lazy" width="900" height="1200" />
           </figure>
           <figure className="banner__photo banner__photo--e">
-            <img src="/images/opt/gal-b.jpg" alt="" loading="lazy" width="1000" height="667" />
+            <img src="/images/opt/wp11854385.webp" alt="" loading="lazy" width="900" height="1200" />
           </figure>
         </div>
 
@@ -256,45 +256,50 @@ export default function Home() {
           <span className="chapter__rule" />
         </header>
 
-        <div className="max-w-shell mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 items-end">
-          <Reveal className="gallery__item" y={50}>
-            <span className="gallery__frame">
+        <div className="max-w-shell mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <Reveal className="md:col-span-7" y={50}>
+            <span className="gallery__frame block aspect-[16/10] max-w-[560px] mx-auto">
               <img
                 src="/images/opt/tl-new.jpg"
                 alt="Sadie Sink at a press event for her 2026 Marvel debut"
                 loading="lazy"
                 width="720"
                 height="480"
+                className="w-full h-full object-cover"
               />
             </span>
             <figcaption className="figcap mono">2026 · Marvel debut — press line</figcaption>
           </Reveal>
 
-          <Reveal className="gallery__item" y={50} delay={0.08}>
-            <span className="gallery__frame">
-              <img
-                src="/images/opt/gal-paleyfest.jpg"
-                alt="Sadie Sink at PaleyFest 2018 with the Stranger Things cast"
-                loading="lazy"
-                width="1000"
-                height="1333"
-              />
-            </span>
-            <figcaption className="figcap mono">2018 · PaleyFest — the Hawkins family</figcaption>
-          </Reveal>
+          <div className="md:col-span-5 grid grid-cols-2 md:grid-cols-1 gap-6">
+            <Reveal className="gallery__item" y={50} delay={0.08}>
+              <span className="gallery__frame block aspect-[4/3] max-w-[300px] mx-auto">
+                <img
+                  src="/images/opt/gal-paleyfest.jpg"
+                  alt="Sadie Sink at PaleyFest 2018 with the Stranger Things cast"
+                  loading="lazy"
+                  width="1000"
+                  height="1333"
+                  className="w-full h-full object-cover"
+                />
+              </span>
+              <figcaption className="figcap mono">2018 · PaleyFest — the Hawkins family</figcaption>
+            </Reveal>
 
-          <Reveal className="gallery__item" y={50} delay={0.16}>
-            <span className="gallery__frame">
-              <img
-                src="/images/opt/gal-881.jpg"
-                alt="Sadie Sink posing for a photocall"
-                loading="lazy"
-                width="1200"
-                height="800"
-              />
-            </span>
-            <figcaption className="figcap mono">Press · a photocall, mid-laugh</figcaption>
-          </Reveal>
+            <Reveal className="gallery__item" y={50} delay={0.16}>
+              <span className="gallery__frame block aspect-[4/3] max-w-[300px] mx-auto">
+                <img
+                  src="/images/opt/gal-881.jpg"
+                  alt="Sadie Sink posing for a photocall"
+                  loading="lazy"
+                  width="1200"
+                  height="800"
+                  className="w-full h-full object-cover"
+                />
+              </span>
+              <figcaption className="figcap mono">Press · a photocall, mid-laugh</figcaption>
+            </Reveal>
+          </div>
         </div>
 
         <Reveal as="blockquote" className="prologue__quote font-display" delay={0.15} style={{ margin: "44px auto 0", maxWidth: "40ch" }}>
