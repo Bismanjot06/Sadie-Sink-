@@ -874,6 +874,10 @@ a {
   overflow: hidden;
   box-shadow: 0 30px 60px -30px rgba(29, 25, 18, 0.55);
   z-index: 2;
+  opacity: 0;
+  transform: translateX(var(--tx, 0)) rotate(var(--rot, 0deg));
+  animation: bannerIn 0.6s cubic-bezier(0.34, 1.4, 0.5, 1) both;
+  animation-delay: calc(1.9s + var(--d, 0s));
 }
 .banner__photo img {
   width: 100%;
@@ -890,38 +894,102 @@ a {
   z-index: -1;
 }
 .banner__photo--a {
-  width: clamp(160px, 17vw, 270px);
-  top: 9%;
-  left: 6%;
-  transform: rotate(-4deg);
+  width: clamp(160px, 12vw, 320px);
+  top: 8%;
+  left: 2%;
+  --rot: -3deg;
+  --d: 0s;
 }
 .banner__photo--b {
-  width: clamp(160px, 17vw, 270px);
-  top: 9%;
-  right: 6%;
-  transform: rotate(4deg);
+  width: clamp(160px, 12vw, 320px);
+  top: 8%;
+  right: 2%;
+  --rot: 3deg;
+  --d: 0.09s;
 }
 .banner__photo--c {
-  width: clamp(160px, 17vw, 270px);
-  bottom: 12%;
-  left: 6%;
-  transform: rotate(3deg);
+  width: clamp(160px, 12vw, 320px);
+  bottom: 9%;
+  left: 2%;
+  --rot: 3deg;
+  --d: 0.63s;
+  z-index: 6;
 }
 .banner__photo--d {
-  width: clamp(160px, 17vw, 270px);
-  bottom: 12%;
-  right: 6%;
-  transform: rotate(-3deg);
+  width: clamp(160px, 12vw, 320px);
+  bottom: 9%;
+  right: 2%;
+  --rot: -3deg;
+  --d: 0.72s;
+  z-index: 6;
 }
 .banner__photo--e {
-  width: clamp(150px, 15vw, 230px);
-  top: 10%;
+  width: clamp(112px, 14vw, 240px);
+  top: 9%;
   left: 50%;
-  transform: translateX(-50%) rotate(-1deg);
+  --tx: -50%;
+  --rot: -1deg;
+  --d: 0.18s;
+}
+.banner__photo--f {
+  width: clamp(160px, 12vw, 320px);
+  top: 8%;
+  left: 17%;
+  --rot: -2deg;
+  --d: 0.27s;
+}
+.banner__photo--g {
+  width: clamp(160px, 12vw, 320px);
+  top: 8%;
+  right: 17%;
+  --rot: 2deg;
+  --d: 0.36s;
+}
+.banner__photo--h {
+  width: clamp(160px, 12vw, 320px);
+  bottom: 21%;
+  left: 17%;
+  --rot: -2deg;
+  --d: 0.45s;
+}
+.banner__photo--i {
+  width: clamp(160px, 12vw, 320px);
+  bottom: 21%;
+  right: 17%;
+  --rot: 2deg;
+  --d: 0.54s;
+}
+.banner__photo--j {
+  width: clamp(130px, 15vw, 260px);
+  top: 42%;
+  left: 1%;
+  --rot: -4deg;
+  --d: 0.81s;
+}
+.banner__photo--k {
+  width: clamp(130px, 15vw, 260px);
+  top: 42%;
+  right: 1%;
+  --rot: 4deg;
+  --d: 0.9s;
+}
+
+@keyframes bannerIn {
+  0% {
+    opacity: 0;
+    transform: translateX(var(--tx, 0)) rotate(calc(var(--rot, 0deg) - 7deg)) scale(0.72);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(var(--tx, 0)) rotate(var(--rot, 0deg)) scale(1);
+  }
 }
 .banner__overlay {
   position: relative;
-  z-index: 3;
+  z-index: 7;
   text-align: center;
   padding: 30px;
   background: radial-gradient(
@@ -970,13 +1038,19 @@ a {
   background: var(--gold); animation: cue-drip 2.2s var(--ease-io) infinite;
 }
 @media (max-width: 760px) {
-  .banner__photo--c,
-  .banner__photo--d {
+  .banner__photo--f,
+  .banner__photo--g,
+  .banner__photo--h,
+  .banner__photo--i,
+  .banner__photo--j,
+  .banner__photo--k {
     display: none;
   }
-  .banner__photo--a { width: 44vw; top: 14%; left: 3%; }
-  .banner__photo--b { width: 46vw; top: 40%; right: 3%; }
-  .banner__photo--e { width: 34vw; top: 7%; left: 50%; transform: translateX(-50%) rotate(-1deg); }
+  .banner__photo--a { width: 30vw; top: 12%; left: 3%; }
+  .banner__photo--b { width: 32vw; top: 12%; right: 3%; }
+  .banner__photo--e { width: 26vw; top: 8%; left: 50%; --tx: -50%; --rot: -1deg; }
+  .banner__photo--c { width: 30vw; bottom: 10%; left: 3%; }
+  .banner__photo--d { width: 32vw; bottom: 10%; right: 3%; }
 }
 
 /* ============================================================
@@ -2135,5 +2209,9 @@ a {
   }
   .grain {
     display: none;
+  }
+  .banner__photo {
+    animation: none !important;
+    opacity: 1 !important;
   }
 }

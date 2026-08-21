@@ -94,6 +94,24 @@ export default function Home() {
           <figure className="banner__photo banner__photo--e">
             <img src="/images/opt/wp11854385.webp" alt="" loading="lazy" width="900" height="1200" />
           </figure>
+          <figure className="banner__photo banner__photo--f">
+            <img src="/images/opt/25a10b7dbe0b7146c2e976cc873aa7af.jpg" alt="" loading="lazy" width="900" height="1200" />
+          </figure>
+          <figure className="banner__photo banner__photo--g">
+            <img src="/images/opt/4a060ab6ddd2bf322168896d9f4c0ec5.jpg" alt="" loading="lazy" width="900" height="1200" />
+          </figure>
+          <figure className="banner__photo banner__photo--h">
+            <img src="/images/opt/68412f62dac7be9d3328771c93988f22.jpg" alt="" loading="lazy" width="900" height="1200" />
+          </figure>
+          <figure className="banner__photo banner__photo--i">
+            <img src="/images/opt/cd82b5748118acc3fc0f48f8069fec8b.jpg" alt="" loading="lazy" width="900" height="1200" />
+          </figure>
+          <figure className="banner__photo banner__photo--j">
+            <img src="/images/opt/aed89e74730e9370753e67c85d0bf9ff.jpg" alt="" loading="lazy" width="900" height="1200" />
+          </figure>
+          <figure className="banner__photo banner__photo--k">
+            <img src="/images/opt/d3a8550f76e2f9df7c2a8248ee0db335.jpg" alt="" loading="lazy" width="900" height="1200" />
+          </figure>
         </div>
 
         <div className="banner__overlay">
