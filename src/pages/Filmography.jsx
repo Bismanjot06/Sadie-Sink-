@@ -1,7 +1,130 @@
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
 
-const GALLERY = [
+// ── WORD-BY-WORD TIMED LYRICS (song starts 1:43 = 103s) ─────
+// each word has its exact timestamp (seconds) from the audio
+const LINES = [
+  {
+    words: [
+      { t: 103.80, w: "Ki" },
+      { t: 104.02, w: "puchhde" },
+      { t: 104.35, w: "oh" },
+      { t: 104.56, w: "haal" },
+      { t: 104.95, w: "ho" },
+      { t: 105.18, w: "jandeya" },
+      { t: 105.62, w: "kamaal" },
+    ],
+  },
+  {
+    words: [
+      { t: 106.95, w: "Jadon" },
+      { t: 107.20, w: "baithe" },
+      { t: 107.48, w: "mere" },
+      { t: 107.78, w: "naal" },
+      { t: 108.55, w: "fir" },
+      { t: 108.78, w: "kise" },
+      { t: 109.05, w: "di" },
+      { t: 109.25, w: "na" },
+      { t: 109.48, w: "bhaal" },
+    ],
+  },
+  {
+    words: [
+      { t: 110.72, w: "Chehre" },
+      { t: 111.03, w: "vaise" },
+      { t: 111.34, w: "kyi" },
+      { t: 111.72, w: "jodh" },
+      { t: 112.04, w: "tera" },
+      { t: 112.34, w: "mera" },
+      { t: 112.68, w: "sahi" },
+    ],
+  },
+  {
+    words: [
+      { t: 113.48, w: "Sanu" },
+      { t: 113.73, w: "Rabb" },
+      { t: 113.94, w: "ne" },
+      { t: 114.16, w: "banaya" },
+      { t: 114.62, w: "jive" },
+      { t: 114.88, w: "ik" },
+      { t: 115.08, w: "duje" },
+      { t: 115.38, w: "lai" },
+    ],
+  },
+  {
+    words: [
+      { t: 116.58, w: "Gulzar" },
+      { t: 116.94, w: "nu" },
+      { t: 117.18, w: "bulava" },
+      { t: 117.82, w: "kujh" },
+      { t: 118.06, w: "tere" },
+      { t: 118.34, w: "te" },
+      { t: 118.58, w: "likhava" },
+    ],
+  },
+  {
+    words: [
+      { t: 119.42, w: "Mainu" },
+      { t: 119.74, w: "Sanghe" },
+      { t: 120.02, w: "di" },
+      { t: 120.22, w: "shayari" },
+      { t: 120.70, w: "kamzor" },
+      { t: 121.08, w: "lagdi" },
+    ],
+  },
+  {
+    words: [
+      { t: 122.70, w: "Yaadan" },
+      { t: 123.00, w: "yu" },
+      { t: 123.20, w: "aunda" },
+      { t: 123.52, w: "gal" },
+      { t: 123.78, w: "door" },
+      { t: 124.08, w: "di" },
+    ],
+  },
+  {
+    words: [
+      { t: 125.05, w: "Ajj" },
+      { t: 125.27, w: "kal" },
+      { t: 125.50, w: "sanu" },
+      { t: 125.80, w: "teri" },
+      { t: 126.08, w: "tod" },
+      { t: 126.40, w: "lagdi" },
+    ],
+  },
+  {
+    words: [
+      { t: 127.48, w: "O" },
+      { t: 127.68, w: "Yaadan" },
+      { t: 127.98, w: "yu" },
+      { t: 128.18, w: "aunda" },
+      { t: 128.48, w: "gal" },
+      { t: 128.76, w: "hor" },
+      { t: 129.08, w: "hundi" },
+    ],
+  },
+  {
+    words: [
+      { t: 130.02, w: "Ajj" },
+      { t: 130.25, w: "kal" },
+      { t: 130.50, w: "sanu" },
+      { t: 130.80, w: "teri" },
+      { t: 131.08, w: "tod" },
+      { t: 131.40, w: "lagdi" },
+    ],
+  },
+  {
+    words: [
+      { t: 132.50, w: "Ajj" },
+      { t: 132.76, w: "kal" },
+      { t: 133.02, w: "sanu" },
+      { t: 133.34, w: "teri" },
+      { t: 133.62, w: "tod" },
+      { t: 133.96, w: "lagdi" },
+    ],
+  },
+];
+
+const IMAGES = [
   "2286395.webp",
   "3c090ad11d82e9f63225c6fd183464e7.webp",
   "eeb0db2b0043c5aea0dd1f1477f2d6b8.webp",
@@ -21,16 +144,69 @@ const GALLERY = [
   "tl-new.jpg",
 ];
 
+const START = 103; // 1:43
+const END = 134.5; // a beat after the final word (133.96)
+
+function lineStart(i) {
+  return LINES[i].words[0].t;
+}
+
+function Row({ line, img, dir, active, finished, time, rowRef }) {
+  const shown = finished
+    ? line.words.length
+    : line.words.filter((wd) => time >= wd.t).length;
+  const on = active || finished;
+
+  return (
+    <section
+      className={`film-row ${dir === 1 ? "film-row--left" : "film-row--right"} ${
+        on ? "is-active" : ""
+      }`}
+      ref={rowRef}
+    >
+      <figure className="film-row__pic">
+        <img src={`/images/opt/${img}`} alt="" loading="lazy" width="900" height="1200" />
+      </figure>
+      <div className="film-row__lyric">
+        {line.words.map((wd, i) => (
+          <span key={i} className="film-word" style={{ opacity: i < shown ? 1 : 0 }}>
+            {wd.w}
+          </span>
+        ))}
+        <span className="film-lyric__rule" />
+      </div>
+    </section>
+  );
+}
+
+function snapScroll(el, top, dur = 300) {
+  const start = el.scrollTop;
+  const diff = top - start;
+  const t0 = performance.now();
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / dur);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.scrollTop = start + diff * e;
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
 export default function Filmography() {
   const audioRef = useRef(null);
+  const scrollRef = useRef(null);
+  const rowRefs = useRef([]);
   const [started, setStarted] = useState(false);
+  const [finished, setFinished] = useState(false);
+  const [time, setTime] = useState(0);
+  const [muted, setMuted] = useState(false);
 
   useEffect(() => {
     const a = audioRef.current;
     if (!a) return;
     const onMeta = () => {
       try {
-        a.currentTime = 115;
+        a.currentTime = START;
       } catch (e) {}
     };
     a.addEventListener("loadedmetadata", onMeta);
@@ -40,68 +216,105 @@ export default function Filmography() {
     };
   }, []);
 
-  const startExperience = () => {
+  useEffect(() => {
+    if (started && !finished) document.body.style.overflow = "hidden";
+    else document.body.style.overflow = "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [started, finished]);
+
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.muted = muted;
+  }, [muted]);
+
+  // drive off real playback time
+  useEffect(() => {
+    if (!started || finished) return;
+    let raf;
+    const tick = () => {
+      const a = audioRef.current;
+      if (a) {
+        setTime(a.currentTime);
+        if (a.currentTime > END) setFinished(true);
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [started, finished]);
+
+  // current line from its first word's timestamp
+  let curIdx = -1;
+  for (let i = 0; i < LINES.length; i++) {
+    if (lineStart(i) <= time) curIdx = i;
+    else break;
+  }
+
+  // snappy auto-scroll down to the active section (cinematic only)
+  useEffect(() => {
+    if (finished) return;
+    const el = scrollRef.current;
+    const row = rowRefs.current[curIdx];
+    if (el && row) snapScroll(el, row.offsetTop, 320);
+  }, [curIdx, finished]);
+
+  const start = () => {
     const a = audioRef.current;
     setStarted(true);
     if (!a) return;
     try {
-      a.currentTime = 115;
+      a.currentTime = START;
     } catch (e) {}
     a.volume = 0.85;
     const p = a.play();
     if (p && p.catch) p.catch((err) => console.warn("audio play blocked:", err));
   };
 
+  const renderRows = (mode) =>
+    LINES.map((line, i) => (
+      <Row
+        key={i}
+        line={line}
+        img={IMAGES[i % IMAGES.length]}
+        dir={i % 2 === 0 ? 1 : -1}
+        active={mode === "cinematic" && curIdx === i}
+        finished={mode === "page"}
+        time={mode === "cinematic" ? time : END}
+        rowRef={(el) => (rowRefs.current[i] = el)}
+      />
+    ));
+
   return (
-    <section className="chapter chapter--paper" id="filmography" style={{ minHeight: "100vh" }}>
+    <section className={`film-stage ${finished ? "is-done" : ""}`} id="filmography">
       {!started && (
-        <div
-          className="audio-gate"
-          onClick={startExperience}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) =>
-            (e.key === "Enter" || e.key === " ") && startExperience()
-          }
-        >
-          <figure className="audio-gate__pic">
-            <img
-              src="/images/opt/25a10b7dbe0b7146c2e976cc873aa7af.jpg"
-              alt="Sadie Sink"
-              width="900"
-              height="1200"
-            />
-          </figure>
-          <p className="audio-gate__label font-display">Click anywhere to start</p>
-          <p className="audio-gate__song mono">“High on You” — Jind Universe</p>
+        <div className="film-stage__intro">
+          <button className="film-start" onClick={start} aria-label="Start">
+            <span className="film-start__icon">▶</span>
+            <span className="film-start__label mono">Start</span>
+          </button>
+          <p className="mono film-stage__credit">High on You — Jind Universe</p>
         </div>
       )}
 
+      {started && !finished && (
+        <div className="film-scroll film-scroll--locked" ref={scrollRef}>
+          {renderRows("cinematic")}
+        </div>
+      )}
+
+      {started && finished && (
+        <div className="film-page">{renderRows("page")}</div>
+      )}
+
       {started && (
-        <motion.div
-          className="film-gallery"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6 }}
+        <button
+          className="film-mute"
+          onClick={() => setMuted((m) => !m)}
+          aria-label={muted ? "Unmute" : "Mute"}
         >
-          {GALLERY.map((src, i) => (
-            <motion.figure
-              key={src}
-              className="film-gallery__item"
-              initial={{ opacity: 0, y: 26 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <img
-                src={`/images/opt/${src}`}
-                alt="Sadie Sink"
-                loading="lazy"
-                width="900"
-                height="1200"
-              />
-            </motion.figure>
-          ))}
-        </motion.div>
+          {muted ? "🔇" : "🔊"}
+        </button>
       )}
 
       <audio ref={audioRef} src="/audio/high-on-you.mp3" preload="auto" loop />
