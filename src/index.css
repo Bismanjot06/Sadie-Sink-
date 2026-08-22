@@ -2196,6 +2196,105 @@ a {
 }
 
 /* ---------- Reduced motion ---------- */
+.audio-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 30px;
+  text-align: center;
+  cursor: pointer;
+  background: radial-gradient(
+      ellipse at 50% 38%,
+      rgba(33, 27, 19, 0.4),
+      rgba(23, 19, 16, 0.98) 70%
+    ),
+    var(--night);
+  animation: gateIn 0.6s ease both;
+}
+.audio-gate__pic {
+  width: clamp(150px, 22vw, 280px);
+  aspect-ratio: 3 / 4;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid var(--gold-faint);
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.7);
+  animation: gatePulse 2.4s ease-in-out infinite;
+}
+.audio-gate__pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.9) contrast(1.04) sepia(0.1);
+}
+.audio-gate__label {
+  font-size: clamp(28px, 5vw, 64px);
+  color: var(--paper);
+  letter-spacing: 0.01em;
+}
+.audio-gate__song {
+  color: var(--gold-soft);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+@keyframes gatePulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+@keyframes gateIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.film-gallery {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(40px, 8vh, 90px) 22px 120px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+@media (min-width: 720px) {
+  .film-gallery {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+@media (min-width: 1100px) {
+  .film-gallery {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.film-gallery__item {
+  margin: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--beige);
+  box-shadow: 0 24px 50px -34px rgba(29, 25, 18, 0.6);
+}
+.film-gallery__item img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+  filter: saturate(0.92) contrast(1.04) sepia(0.08);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
