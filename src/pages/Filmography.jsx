@@ -10,129 +10,131 @@ const LINES = [
       { t: 104.02, w: "puchhde" },
       { t: 104.35, w: "oh" },
       { t: 104.56, w: "haal" },
-      { t: 104.95, w: "ho" },
-      { t: 105.18, w: "jandeya" },
-      { t: 105.62, w: "kamaal" },
+      { t: 105.03, w: "ho" },
+      { t: 105.25, w: "jandeya" },
+      { t: 106.02, w: "kamaal" },
     ],
   },
   {
     decor: "flower",
     words: [
-      { t: 106.95, w: "Jadon" },
-      { t: 107.20, w: "baithe" },
+      { t: 106.45, w: "Jadon" },
+      { t: 107.00, w: "baithe" },
       { t: 107.48, w: "mere" },
       { t: 107.78, w: "naal" },
-      { t: 108.55, w: "fir" },
-      { t: 108.78, w: "kise" },
-      { t: 109.05, w: "di" },
-      { t: 109.25, w: "na" },
-      { t: 109.48, w: "bhaal" },
+      { t: 108.15, w: "fir" },
+      { t: 108.48, w: "kise" },
+      { t: 108.85, w: "di" },
+      { t: 108.95, w: "na" },
+      { t: 109.18, w: "bhaal" },
     ],
   },
   {
     decor: "leaf",
     words: [
-      { t: 110.72, w: "Chehre" },
-      { t: 111.03, w: "vaise" },
-      { t: 111.34, w: "kyi" },
-      { t: 111.72, w: "jodh" },
-      { t: 112.04, w: "tera" },
-      { t: 112.34, w: "mera" },
-      { t: 112.68, w: "sahi" },
+      { t: 109.52, w: "Chehre" },
+      { t: 110.03, w: "vaise" },
+      { t: 110.34, w: "kyi" },
+      { t: 110.72, w: "jodh" },
+      { t: 111.04, w: "tera" },
+      { t: 111.34, w: "mera" },
+      { t: 111.68, w: "sahi" },
     ],
   },
   {
     decor: "leaf",
     words: [
-      { t: 113.48, w: "Sanu" },
-      { t: 113.73, w: "Rabb" },
-      { t: 113.94, w: "ne" },
-      { t: 114.16, w: "banaya" },
-      { t: 114.62, w: "jive" },
-      { t: 114.88, w: "ik" },
-      { t: 115.08, w: "duje" },
-      { t: 115.38, w: "lai" },
+      { t: 112.38, w: "Sanu" },
+      { t: 112.73, w: "Rabb" },
+      { t: 112.94, w: "ne" },
+      { t: 113.16, w: "banaya" },
+      { t: 113.62, w: "jive" },
+      { t: 113.88, w: "ik" },
+      { t: 114.00, w: "duje" },
+      { t: 114.38, w: "lai" },
     ],
   },
   {
     decor: "sprig",
     words: [
-      { t: 116.58, w: "Gulzar" },
-      { t: 116.94, w: "nu" },
-      { t: 117.18, w: "bulava" },
-      { t: 117.82, w: "kujh" },
-      { t: 118.06, w: "tere" },
-      { t: 118.34, w: "te" },
-      { t: 118.58, w: "likhava" },
+      { t: 115.38, w: "Gulzar" },
+      { t: 115.94, w: "nu" },
+      { t: 116.18, w: "bulava" },
+      { t: 116.82, w: "kujh" },
+      { t: 117.06, w: "tere" },
+      { t: 117.34, w: "te" },
+      { t: 117.68, w: "likhava" },
     ],
   },
   {
     decor: "sprig",
     words: [
-      { t: 119.42, w: "Mainu" },
-      { t: 119.74, w: "Sanghe" },
-      { t: 120.02, w: "di" },
-      { t: 120.22, w: "shayari" },
-      { t: 120.70, w: "kamzor" },
-      { t: 121.08, w: "lagdi" },
+      { t: 118.12, w: "Mainu" },
+      { t: 118.74, w: "Sanghe" },
+      { t: 119.02, w: "di" },
+      { t: 119.22, w: "shayari" },
+      { t: 119.70, w: "kamzor" },
+      { t: 120.08, w: "lagdi" },
     ],
   },
   {
     decor: "sparkle",
     words: [
-      { t: 122.70, w: "Yaadan" },
-      { t: 123.00, w: "yu" },
-      { t: 123.20, w: "aunda" },
-      { t: 123.52, w: "gal" },
-      { t: 123.78, w: "door" },
-      { t: 124.08, w: "di" },
+      { t: 121.50, w: "Yaadan" },
+      { t: 122.00, w: "yu" },
+      { t: 122.20, w: "aunda" },
+      { t: 122.52, w: "gal" },
+      { t: 122.78, w: "door" },
+      { t: 123.08, w: "di" },
+      { t: 123.38, w: ".." },
     ],
   },
   {
     decor: "sparkle",
     words: [
-      { t: 125.05, w: "Ajj" },
-      { t: 125.27, w: "kal" },
-      { t: 125.50, w: "sanu" },
-      { t: 125.80, w: "teri" },
-      { t: 126.08, w: "tod" },
-      { t: 126.40, w: "lagdi" },
+      { t: 123.95, w: "Ajj" },
+      { t: 124.27, w: "kal" },
+      { t: 124.50, w: "sanu" },
+      { t: 125.00, w: "teri" },
+      { t: 125.30, w: "tod" },
+      { t: 125.95, w: "lagdi" },
     ],
   },
   {
     decor: "flower",
     words: [
-      { t: 127.48, w: "O" },
+      { t: 127.28, w: "O" },
       { t: 127.68, w: "Yaadan" },
       { t: 127.98, w: "yu" },
       { t: 128.18, w: "aunda" },
       { t: 128.48, w: "gal" },
       { t: 128.76, w: "hor" },
       { t: 129.08, w: "hundi" },
+      { t: 129.38, w: ".." },
     ],
   },
   {
     decor: "flower",
     words: [
-      { t: 130.02, w: "Ajj" },
-      { t: 130.25, w: "kal" },
-      { t: 130.50, w: "sanu" },
-      { t: 130.80, w: "teri" },
-      { t: 131.08, w: "tod" },
-      { t: 131.40, w: "lagdi" },
+      { t: 131.42, w: "Ajj" },
+      { t: 131.95, w: "kal" },
+      { t: 132.55, w: "sanu" },
+      { t: 132.90, w: "teri" },
+      { t: 133.68, w: "tod" },
+      { t: 134.50, w: "lagdi" },
     ],
   },
-  {
-    decor: "leaf",
-    words: [
-      { t: 132.50, w: "Ajj" },
-      { t: 132.76, w: "kal" },
-      { t: 133.02, w: "sanu" },
-      { t: 133.34, w: "teri" },
-      { t: 133.62, w: "tod" },
-      { t: 133.96, w: "lagdi" },
-    ],
-  },
+  // {
+  //   decor: "leaf",
+  //   words: [
+  //     { t: 131.50, w: "Ajj" },
+  //     { t: 131.76, w: "kal" },
+  //     { t: 132.02, w: "sanu" },
+  //     { t: 132.34, w: "teri" },
+  //     { t: 132.62, w: "tod" },
+  //     { t: 132.96, w: "lagdi" },
+  //   ],
+  // },
 ];
 
 const IMAGES = [
@@ -156,7 +158,7 @@ const IMAGES = [
 ];
 
 const START = 103; // 1:43
-const END = 134.5; // a beat after the final word (133.96)
+const END = 137.2; // a beat after the final word (133.96)
 
 // ── hand-drawn gold botanical / motif line-art ───────────────
 function Flower({ className }) {
@@ -361,7 +363,7 @@ export default function Filmography() {
             <span className="film-start__icon">▶</span>
             <span className="film-start__label mono">Start</span>
           </button>
-          <p className="mono film-stage__credit">High on You — Jind Universe</p>
+          <p className="mono film-stage__credit">ﮩ٨ـﮩﮩ٨ـ♡ﮩ٨ـﮩﮩ٨ـ</p>
         </div>
       )}
 
