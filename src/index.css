@@ -2375,25 +2375,61 @@ a {
   flex-direction: row-reverse;
 }
 .film-row__pic {
+  position: relative;
   flex: none;
   width: clamp(240px, 32vw, 420px);
+  transform: translateX(var(--from, 0));
+  opacity: 0;
+  transition: transform 0.85s cubic-bezier(0.16, 0.8, 0.3, 1), opacity 0.85s ease;
+}
+.film-row--left .film-row__pic { --from: -120px; }
+.film-row--right .film-row__pic { --from: 120px; }
+.film-row.is-active .film-row__pic {
+  transform: translateX(0);
+  opacity: 1;
+}
+.film-row__pic-inner {
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid var(--gold-faint);
   box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.85);
-  opacity: 0.35;
-  transform: scale(0.96);
-  transition: opacity 0.8s ease, transform 0.8s ease;
+  will-change: transform;
 }
-.film-row.is-active .film-row__pic {
-  opacity: 1;
-  transform: scale(1);
+.film-row.is-active .film-row__pic-inner {
+  animation: floaty 7s ease-in-out infinite;
 }
-.film-row__pic img {
+.film-row__pic-inner img {
   width: 100%;
   height: auto;
   display: block;
   filter: saturate(0.95) contrast(1.05) sepia(0.08);
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(0.5deg); }
+}
+/* decorative botanical / motif accents that drift in */
+.film-decor {
+  position: absolute;
+  width: 108px;
+  height: 108px;
+  color: var(--gold-soft);
+  --bloom: #e7a3bd;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 0 12px rgba(165, 132, 76, 0.28));
+}
+.film-decor--tr { top: -40px; right: -36px; }
+.film-decor--bl { bottom: -40px; left: -36px; }
+.film-decor__svg { width: 100%; height: 100%; display: block; }
+.film-row.is-active .film-decor {
+  animation: decorIn 1.25s cubic-bezier(0.2, 0.8, 0.2, 1) 0.55s forwards;
+}
+@keyframes decorIn {
+  0% { opacity: 0; transform: translateY(32px) scale(0.4) rotate(-18deg); }
+  55% { opacity: 1; }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
 }
 .film-row__lyric {
   flex: 1;

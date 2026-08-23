@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 // each word has its exact timestamp (seconds) from the audio
 const LINES = [
   {
+    decor: "flower",
     words: [
       { t: 103.80, w: "Ki" },
       { t: 104.02, w: "puchhde" },
@@ -15,6 +16,7 @@ const LINES = [
     ],
   },
   {
+    decor: "flower",
     words: [
       { t: 106.95, w: "Jadon" },
       { t: 107.20, w: "baithe" },
@@ -28,6 +30,7 @@ const LINES = [
     ],
   },
   {
+    decor: "leaf",
     words: [
       { t: 110.72, w: "Chehre" },
       { t: 111.03, w: "vaise" },
@@ -39,6 +42,7 @@ const LINES = [
     ],
   },
   {
+    decor: "leaf",
     words: [
       { t: 113.48, w: "Sanu" },
       { t: 113.73, w: "Rabb" },
@@ -51,6 +55,7 @@ const LINES = [
     ],
   },
   {
+    decor: "sprig",
     words: [
       { t: 116.58, w: "Gulzar" },
       { t: 116.94, w: "nu" },
@@ -62,6 +67,7 @@ const LINES = [
     ],
   },
   {
+    decor: "sprig",
     words: [
       { t: 119.42, w: "Mainu" },
       { t: 119.74, w: "Sanghe" },
@@ -72,6 +78,7 @@ const LINES = [
     ],
   },
   {
+    decor: "sparkle",
     words: [
       { t: 122.70, w: "Yaadan" },
       { t: 123.00, w: "yu" },
@@ -82,6 +89,7 @@ const LINES = [
     ],
   },
   {
+    decor: "sparkle",
     words: [
       { t: 125.05, w: "Ajj" },
       { t: 125.27, w: "kal" },
@@ -92,6 +100,7 @@ const LINES = [
     ],
   },
   {
+    decor: "flower",
     words: [
       { t: 127.48, w: "O" },
       { t: 127.68, w: "Yaadan" },
@@ -103,6 +112,7 @@ const LINES = [
     ],
   },
   {
+    decor: "flower",
     words: [
       { t: 130.02, w: "Ajj" },
       { t: 130.25, w: "kal" },
@@ -113,6 +123,7 @@ const LINES = [
     ],
   },
   {
+    decor: "leaf",
     words: [
       { t: 132.50, w: "Ajj" },
       { t: 132.76, w: "kal" },
@@ -147,6 +158,59 @@ const IMAGES = [
 const START = 103; // 1:43
 const END = 134.5; // a beat after the final word (133.96)
 
+// ── hand-drawn gold botanical / motif line-art ───────────────
+function Flower({ className }) {
+  const petals = [0, 60, 120, 180, 240, 300];
+  return (
+    <svg className={className} viewBox="0 0 120 120" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+      <g transform="translate(60,60)">
+        {petals.map((a, i) => (
+          <ellipse key={i} cx="0" cy="-32" rx="13" ry="27" transform={`rotate(${a})`} fill="var(--bloom)" />
+        ))}
+        <circle r="9" fill="currentColor" stroke="none" />
+      </g>
+    </svg>
+  );
+}
+
+function Leaf({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 120 120">
+      <path d="M28 96 C 28 52, 70 22, 96 26 C 96 70, 54 100, 28 96 Z" fill="currentColor" />
+      <path d="M32 92 C 54 76, 78 46, 94 30" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" opacity="0.45" />
+    </svg>
+  );
+}
+
+function Sprig({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 120 120" fill="currentColor">
+      <path d="M62 108 C 62 82, 58 56, 50 30" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M50 30 C 38 38, 30 47, 26 62 C 44 60, 52 50, 50 30 Z" />
+      <path d="M56 62 C 70 66, 80 74, 86 88 C 70 90, 60 82, 56 62 Z" />
+      <path d="M52 46 C 62 48, 70 54, 74 64" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function Sparkle({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 120 120" fill="currentColor" stroke="none">
+      <path d="M60 8 C 63 46, 74 57, 112 60 C 74 63, 63 74, 60 112 C 57 74, 46 63, 8 60 C 46 57, 57 46, 60 8 Z" />
+      <circle cx="60" cy="60" r="4" />
+    </svg>
+  );
+}
+
+function Decor({ type, corner }) {
+  const cls = `film-decor film-decor--${corner}`;
+  if (type === "flower") return <span className={cls}><Flower className="film-decor__svg" /></span>;
+  if (type === "leaf") return <span className={cls}><Leaf className="film-decor__svg" /></span>;
+  if (type === "sprig") return <span className={cls}><Sprig className="film-decor__svg" /></span>;
+  if (type === "sparkle") return <span className={cls}><Sparkle className="film-decor__svg" /></span>;
+  return null;
+}
+
 function lineStart(i) {
   return LINES[i].words[0].t;
 }
@@ -156,6 +220,7 @@ function Row({ line, img, dir, active, finished, time, rowRef }) {
     ? line.words.length
     : line.words.filter((wd) => time >= wd.t).length;
   const on = active || finished;
+  const corner = dir === 1 ? "bl" : "tr";
 
   return (
     <section
@@ -165,7 +230,10 @@ function Row({ line, img, dir, active, finished, time, rowRef }) {
       ref={rowRef}
     >
       <figure className="film-row__pic">
-        <img src={`/images/opt/${img}`} alt="" loading="lazy" width="900" height="1200" />
+        <div className="film-row__pic-inner">
+          <img src={`/images/opt/${img}`} alt="" loading="lazy" width="900" height="1200" />
+        </div>
+        {line.decor && <Decor type={line.decor} corner={corner} />}
       </figure>
       <div className="film-row__lyric">
         {line.words.map((wd, i) => (
