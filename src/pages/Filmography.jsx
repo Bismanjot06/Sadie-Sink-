@@ -1,158 +1,393 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 
-const CARDS = [
-  { n: "001", year: "2012", role: "Duffy → Annie", project: "Broadway · “Annie”", blurb: "A seven-year-old in a leotard and tap shoes the size of envelopes — first in the ensemble of “Duffy”, finally in the title role itself.", img: "tl-photo-885.jpg" },
-  { n: "002", year: "2015", role: "Suzanne Ballard", project: "Television · “American Odyssey”", blurb: "Her first taste of camera crews and trailers — a wartime drama where a girl learns to wait for news.", img: "tl-photo-890.jpg" },
-  { n: "003", year: "2017", role: "Max Mayfield", project: "Netflix · “Stranger Things” S2", blurb: "A new girl rides into Hawkins on a skateboard with a stepbrother’s shadow and a Walkman turn to 1986. The world has never been the same.", img: "tl-photo-892.jpg" },
-  { n: "004", year: "2021", role: "Ziggy Berman", project: "Netflix · “Fear Street” 94 / 78 / 66", blurb: "Three stitches of the same curse — a leather-jacket outsider who out-survives every slasher beat the series can throw.", img: "tl-photo-893.jpg" },
-  { n: "005", year: "2021", role: "Her", project: "Short film · “All Too Well” — dir. T. Swift", blurb: "Fifteen minutes, one scarf, a whole autumn of grief. A short film that reminded everyone that actresses are athletes of the face.", img: "tl-photo-898.jpg", swift: true },
-  { n: "006", year: "2021", role: "Regan Abbott", project: "Film · “A Quiet Place Part II”", blurb: "Silence is survival; fury is louder. As Regan, she carries the sequel’s heart — and its hearing aids — into a monster’s tide.", img: "tl-photo-901.jpg" },
-  { n: "007", year: "2022", role: "Ellie", project: "Film · “The Whale” — dir. D. Aronofsky", blurb: "Venice, a rowboat of grief, and a daughter delivering the hardest line in the film: “People don’t like to see a mess.”", img: "tl-photo-904.jpg" },
-  { n: "008", year: "2025", role: "O’Dessa", project: "Film · “O’Dessa” — a rock odyssey", blurb: "A travelling muse with a guitar and a mission — her fiercest, weirdest, most musical gamble yet.", img: "tl-photo-906.jpg" },
-  { n: "009", year: "2025", role: "The End — S5", project: "Netflix · “Stranger Things” · The finale", blurb: "Five seasons and a Guinness World Record for the most-watched premiere in streaming history later, the tomboy from Hawkins runs one final lap — and the world holds its breath.", stamp: "The<br>end" },
-  { n: "010", year: "2026", role: "Brand New Day", project: "Marvel · “Spider-Man: Brand New Day”", blurb: "Her Marvel debut — a redhead walks into the MCU and the role stayed a mystery until opening night. Brenham to Broadway to Hawkins… and now, beyond.", img: "tl-new.jpg", stamp: "To be<br>continued", last: true },
+// ── WORD-BY-WORD TIMED LYRICS (song starts 1:43 = 103s) ─────
+// each word has its exact timestamp (seconds) from the audio
+const LINES = [
+  {
+    decor: "flower",
+    words: [
+      { t: 103.80, w: "Ki" },
+      { t: 104.02, w: "puchhde" },
+      { t: 104.35, w: "oh" },
+      { t: 104.56, w: "haal" },
+      { t: 105.03, w: "ho" },
+      { t: 105.25, w: "jandeya" },
+      { t: 106.02, w: "kamaal" },
+    ],
+  },
+  {
+    decor: "flower",
+    words: [
+      { t: 106.45, w: "Jadon" },
+      { t: 107.00, w: "baithe" },
+      { t: 107.48, w: "mere" },
+      { t: 107.78, w: "naal" },
+      { t: 108.15, w: "fir" },
+      { t: 108.48, w: "kise" },
+      { t: 108.85, w: "di" },
+      { t: 108.95, w: "na" },
+      { t: 109.18, w: "bhaal" },
+    ],
+  },
+  {
+    decor: "leaf",
+    words: [
+      { t: 109.52, w: "Chehre" },
+      { t: 110.03, w: "vaise" },
+      { t: 110.34, w: "kyi" },
+      { t: 110.72, w: "jodh" },
+      { t: 111.04, w: "tera" },
+      { t: 111.34, w: "mera" },
+      { t: 111.68, w: "sahi" },
+    ],
+  },
+  {
+    decor: "leaf",
+    words: [
+      { t: 112.38, w: "Sanu" },
+      { t: 112.73, w: "Rabb" },
+      { t: 112.94, w: "ne" },
+      { t: 113.16, w: "banaya" },
+      { t: 113.62, w: "jive" },
+      { t: 113.88, w: "ik" },
+      { t: 114.00, w: "duje" },
+      { t: 114.38, w: "lai" },
+    ],
+  },
+  {
+    decor: "sprig",
+    words: [
+      { t: 115.38, w: "Gulzar" },
+      { t: 115.94, w: "nu" },
+      { t: 116.18, w: "bulava" },
+      { t: 116.82, w: "kujh" },
+      { t: 117.06, w: "tere" },
+      { t: 117.34, w: "te" },
+      { t: 117.68, w: "likhava" },
+    ],
+  },
+  {
+    decor: "sprig",
+    words: [
+      { t: 118.12, w: "Mainu" },
+      { t: 118.74, w: "Sanghe" },
+      { t: 119.02, w: "di" },
+      { t: 119.22, w: "shayari" },
+      { t: 119.70, w: "kamzor" },
+      { t: 120.08, w: "lagdi" },
+    ],
+  },
+  {
+    decor: "sparkle",
+    words: [
+      { t: 121.50, w: "Yaadan" },
+      { t: 122.00, w: "yu" },
+      { t: 122.20, w: "aunda" },
+      { t: 122.52, w: "gal" },
+      { t: 122.78, w: "door" },
+      { t: 123.08, w: "di" },
+      { t: 123.38, w: ".." },
+    ],
+  },
+  {
+    decor: "sparkle",
+    words: [
+      { t: 123.95, w: "Ajj" },
+      { t: 124.27, w: "kal" },
+      { t: 124.50, w: "sanu" },
+      { t: 125.00, w: "teri" },
+      { t: 125.30, w: "tod" },
+      { t: 125.95, w: "lagdi" },
+    ],
+  },
+  {
+    decor: "flower",
+    words: [
+      { t: 127.28, w: "O" },
+      { t: 127.68, w: "Yaadan" },
+      { t: 127.98, w: "yu" },
+      { t: 128.18, w: "aunda" },
+      { t: 128.48, w: "gal" },
+      { t: 128.76, w: "hor" },
+      { t: 129.08, w: "hundi" },
+      { t: 129.38, w: ".." },
+    ],
+  },
+  {
+    decor: "flower",
+    words: [
+      { t: 131.42, w: "Ajj" },
+      { t: 131.95, w: "kal" },
+      { t: 132.55, w: "sanu" },
+      { t: 132.90, w: "teri" },
+      { t: 133.68, w: "tod" },
+      { t: 134.50, w: "lagdi" },
+    ],
+  },
+  // {
+  //   decor: "leaf",
+  //   words: [
+  //     { t: 131.50, w: "Ajj" },
+  //     { t: 131.76, w: "kal" },
+  //     { t: 132.02, w: "sanu" },
+  //     { t: 132.34, w: "teri" },
+  //     { t: 132.62, w: "tod" },
+  //     { t: 132.96, w: "lagdi" },
+  //   ],
+  // },
 ];
 
+const IMAGES = [
+  "2286395.webp",
+  "3c090ad11d82e9f63225c6fd183464e7.webp",
+  "eeb0db2b0043c5aea0dd1f1477f2d6b8.webp",
+  "f276641c1a456b30e35466eaf9ed4441.webp",
+  "wp11854385.webp",
+  "25a10b7dbe0b7146c2e976cc873aa7af.jpg",
+  "4a060ab6ddd2bf322168896d9f4c0ec5.jpg",
+  "68412f62dac7be9d3328771c93988f22.jpg",
+  "aed89e74730e9370753e67c85d0bf9ff.jpg",
+  "cd82b5748118acc3fc0f48f8069fec8b.jpg",
+  "d3a8550f76e2f9df7c2a8248ee0db335.jpg",
+  "gal-portrait-1.jpg",
+  "gal-a.jpg",
+  "gal-c.jpg",
+  "hero.jpg",
+  "note-venice.jpg",
+  "tl-new.jpg",
+];
+
+const START = 103; // 1:43
+const END = 137.2; // a beat after the final word (133.96)
+
+// ── hand-drawn gold botanical / motif line-art ───────────────
+function Flower({ className }) {
+  const petals = [0, 60, 120, 180, 240, 300];
+  return (
+    <svg className={className} viewBox="0 0 120 120" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+      <g transform="translate(60,60)">
+        {petals.map((a, i) => (
+          <ellipse key={i} cx="0" cy="-32" rx="13" ry="27" transform={`rotate(${a})`} fill="var(--bloom)" />
+        ))}
+        <circle r="9" fill="currentColor" stroke="none" />
+      </g>
+    </svg>
+  );
+}
+
+function Leaf({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 120 120">
+      <path d="M28 96 C 28 52, 70 22, 96 26 C 96 70, 54 100, 28 96 Z" fill="currentColor" />
+      <path d="M32 92 C 54 76, 78 46, 94 30" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" opacity="0.45" />
+    </svg>
+  );
+}
+
+function Sprig({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 120 120" fill="currentColor">
+      <path d="M62 108 C 62 82, 58 56, 50 30" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M50 30 C 38 38, 30 47, 26 62 C 44 60, 52 50, 50 30 Z" />
+      <path d="M56 62 C 70 66, 80 74, 86 88 C 70 90, 60 82, 56 62 Z" />
+      <path d="M52 46 C 62 48, 70 54, 74 64" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function Sparkle({ className }) {
+  return (
+    <svg className={className} viewBox="0 0 120 120" fill="currentColor" stroke="none">
+      <path d="M60 8 C 63 46, 74 57, 112 60 C 74 63, 63 74, 60 112 C 57 74, 46 63, 8 60 C 46 57, 57 46, 60 8 Z" />
+      <circle cx="60" cy="60" r="4" />
+    </svg>
+  );
+}
+
+function Decor({ type, corner }) {
+  const cls = `film-decor film-decor--${corner}`;
+  if (type === "flower") return <span className={cls}><Flower className="film-decor__svg" /></span>;
+  if (type === "leaf") return <span className={cls}><Leaf className="film-decor__svg" /></span>;
+  if (type === "sprig") return <span className={cls}><Sprig className="film-decor__svg" /></span>;
+  if (type === "sparkle") return <span className={cls}><Sparkle className="film-decor__svg" /></span>;
+  return null;
+}
+
+function lineStart(i) {
+  return LINES[i].words[0].t;
+}
+
+function Row({ line, img, dir, active, finished, time, rowRef }) {
+  const shown = finished
+    ? line.words.length
+    : line.words.filter((wd) => time >= wd.t).length;
+  const on = active || finished;
+  const corner = dir === 1 ? "bl" : "tr";
+
+  return (
+    <section
+      className={`film-row ${dir === 1 ? "film-row--left" : "film-row--right"} ${
+        on ? "is-active" : ""
+      }`}
+      ref={rowRef}
+    >
+      <figure className="film-row__pic">
+        <div className="film-row__pic-inner">
+          <img src={`/images/opt/${img}`} alt="" loading="lazy" width="900" height="1200" />
+        </div>
+        {line.decor && <Decor type={line.decor} corner={corner} />}
+      </figure>
+      <div className="film-row__lyric">
+        {line.words.map((wd, i) => (
+          <span key={i} className="film-word" style={{ opacity: i < shown ? 1 : 0 }}>
+            {wd.w}
+          </span>
+        ))}
+        <span className="film-lyric__rule" />
+      </div>
+    </section>
+  );
+}
+
+function snapScroll(el, top, dur = 300) {
+  const start = el.scrollTop;
+  const diff = top - start;
+  const t0 = performance.now();
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / dur);
+    const e = 1 - Math.pow(1 - p, 3);
+    el.scrollTop = start + diff * e;
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
 export default function Filmography() {
-  const sectionRef = useRef(null);
-  const trackRef = useRef(null);
-  const [shift, setShift] = useState(0);
-  const [hot, setHot] = useState(0);
+  const audioRef = useRef(null);
+  const scrollRef = useRef(null);
+  const rowRefs = useRef([]);
+  const [started, setStarted] = useState(false);
+  const [finished, setFinished] = useState(false);
+  const [time, setTime] = useState(0);
+  const [muted, setMuted] = useState(false);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end end"],
-  });
-  const spring = useSpring(scrollYProgress, { stiffness: 80, damping: 24 });
-  const x = useTransform(spring, [0, 1], [0, -shift]);
-  const progressW = useTransform(spring, [0, 1], ["0%", "100%"]);
-
-  useLayoutEffect(() => {
-    const measure = () => {
-      const track = trackRef.current;
-      if (!track) return;
-      const padL = parseFloat(getComputedStyle(track).paddingLeft) || 0;
-      const avail = window.innerWidth - padL * 2;
-      setShift(Math.max(0, track.scrollWidth - avail));
+  useEffect(() => {
+    const a = audioRef.current;
+    if (!a) return;
+    const onMeta = () => {
+      try {
+        a.currentTime = START;
+      } catch (e) {}
     };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
+    a.addEventListener("loadedmetadata", onMeta);
+    return () => {
+      a.removeEventListener("loadedmetadata", onMeta);
+      a.pause();
+    };
   }, []);
 
   useEffect(() => {
-    const onScroll = () => {
-      const vw = window.innerWidth;
-      if (vw <= 1080) return; // vertical layout on mobile
-      const cards = trackRef.current?.querySelectorAll(".card");
-      if (!cards) return;
-      let idx = -1;
-      cards.forEach((c, i) => {
-        const r = c.getBoundingClientRect();
-        const cx = r.left + r.width / 2;
-        if (cx > vw * 0.3 && cx < vw * 0.75) idx = i;
-      });
-      setHot(idx);
+    if (started && !finished) document.body.style.overflow = "hidden";
+    else document.body.style.overflow = "";
+    return () => {
+      document.body.style.overflow = "";
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [started, finished]);
+
+  useEffect(() => {
+    if (audioRef.current) audioRef.current.muted = muted;
+  }, [muted]);
+
+  // drive off real playback time
+  useEffect(() => {
+    if (!started || finished) return;
+    let raf;
+    const tick = () => {
+      const a = audioRef.current;
+      if (a) {
+        setTime(a.currentTime);
+        if (a.currentTime > END) setFinished(true);
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [started, finished]);
+
+  // current line from its first word's timestamp
+  let curIdx = -1;
+  for (let i = 0; i < LINES.length; i++) {
+    if (lineStart(i) <= time) curIdx = i;
+    else break;
+  }
+
+  // snappy auto-scroll down to the active section (cinematic only)
+  useEffect(() => {
+    if (finished) return;
+    const el = scrollRef.current;
+    const row = rowRefs.current[curIdx];
+    if (el && row) snapScroll(el, row.offsetTop, 320);
+  }, [curIdx, finished]);
+
+  const start = () => {
+    const a = audioRef.current;
+    setStarted(true);
+    if (!a) return;
+    try {
+      a.currentTime = START;
+    } catch (e) {}
+    a.volume = 0.85;
+    const p = a.play();
+    if (p && p.catch) p.catch((err) => console.warn("audio play blocked:", err));
+  };
+
+  const renderRows = (mode) =>
+    LINES.map((line, i) => (
+      <Row
+        key={i}
+        line={line}
+        img={IMAGES[i % IMAGES.length]}
+        dir={i % 2 === 0 ? 1 : -1}
+        active={mode === "cinematic" && curIdx === i}
+        finished={mode === "page"}
+        time={mode === "cinematic" ? time : END}
+        rowRef={(el) => (rowRefs.current[i] = el)}
+      />
+    ));
 
   return (
-    <section className="chapter chapter--paper" id="filmography">
-      <Reveal as="p" className="prologue__text" style={{ maxWidth: "64ch", margin: "0 auto clamp(40px,6vh,70px)", textAlign: "center" }}>
-        Every role was a transfer of self. Scroll the reel and watch her step out
-        of one life and into the next — a shaved head, a hearing aid, a scarf, a
-        guitar. Ten exits, ten entrances.
-      </Reveal>
-
-      <div className="film" ref={sectionRef}>
-        <div className="film__viewport" id="filmViewport">
-          <header className="chapter__head chapter__head--film">
-            <p className="chapter__eyebrow mono">
-              <span className="chapter__num">II</span> Chapter two — the filmography
-            </p>
-            <h2 className="chapter__title font-display">Every role, a transfer</h2>
-            <span className="chapter__rule" />
-            <p className="chapter__hint mono">keep scrolling — the reel advances</p>
-          </header>
-
-          <motion.div className="film__track" id="filmTrack" ref={trackRef} style={{ x }}>
-            {CARDS.map((c, i) => (
-              <article
-                key={c.n}
-                className={`card ${c.swift ? "card--swift" : ""} ${
-                  c.last ? "card--last card--new" : ""
-                } ${i === 0 ? "card--first" : ""} ${hot === i ? "is-hot" : ""}`}
-              >
-                <p className="card__index mono">№ {c.n}</p>
-                <p className="card__year font-display">{c.year}</p>
-                <p className="card__role font-display">{c.role}</p>
-                <p className="card__project mono">{c.project}</p>
-                <p className="card__blurb">{c.blurb}</p>
-                {c.img && (
-                  <figure className="card__img">
-                    <img
-                      src={`/images/opt/${c.img}`}
-                      alt={`Sadie Sink — ${c.role}`}
-                      loading="lazy"
-                      width="720"
-                      height="480"
-                    />
-                  </figure>
-                )}
-                {c.stamp && (
-                  <span
-                    className="card__stamp font-display"
-                    dangerouslySetInnerHTML={{ __html: c.stamp }}
-                  />
-                )}
-              </article>
-            ))}
-          </motion.div>
-
-          <div className="film__progress" aria-hidden="true">
-            <motion.i style={{ width: progressW }} />
-          </div>
+    <section className={`film-stage ${finished ? "is-done" : ""}`} id="filmography">
+      {!started && (
+        <div className="film-stage__intro">
+          <button className="film-start" onClick={start} aria-label="Start">
+            <span className="film-start__icon">▶</span>
+            <span className="film-start__label mono">Start</span>
+          </button>
+          <p className="mono film-stage__credit">ﮩ٨ـﮩﮩ٨ـ♡ﮩ٨ـﮩﮩ٨ـ</p>
         </div>
-      </div>
+      )}
 
-      <section className="chapter chapter--beige" id="filmography-after" style={{ textAlign: "left" }}>
-        <div className="max-w-shell mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <Reveal>
-            <span className="gallery__frame">
-              <img
-                src="/images/opt/note-whale.jpg"
-                alt="Sadie Sink presenting The Whale in Venice"
-                loading="lazy"
-                width="403"
-                height="471"
-              />
-            </span>
-            <figcaption className="figcap mono">“The Whale” — P.L. Cassarino · CC BY-SA 4.0</figcaption>
-          </Reveal>
-          <div>
-            <Reveal as="p" className="chapter__eyebrow mono" style={{ justifyContent: "flex-start" }}>
-              <span className="chapter__num">II</span> After the reel
-            </Reveal>
-            <Reveal as="h3" className="chapter__title font-display" delay={0.05} style={{ fontSize: "clamp(30px,4vw,56px)", marginTop: 18 }}>
-              The hardest line
-            </Reveal>
-            <Reveal as="p" className="prologue__text" delay={0.1} style={{ marginTop: 22 }}>
-              “People don’t like to see a mess.” In Venice, as Ellie, she delivered
-              it like a verdict — and the room understood the daughter was the
-              only honest person left. That is the transfer the reel cannot show:
-              not the costume, but the conscience.
-            </Reveal>
-            <Reveal as="p" className="prologue__text" delay={0.15} style={{ marginTop: 22 }}>
-              From Annie to the Upside Down to a rock odyssey and beyond, the through
-              line was never the genre. It was the refusal to phone it in.
-            </Reveal>
-          </div>
+      {started && !finished && (
+        <div className="film-scroll film-scroll--locked" ref={scrollRef}>
+          {renderRows("cinematic")}
         </div>
-      </section>
+      )}
+
+      {started && finished && (
+        <div className="film-page">{renderRows("page")}</div>
+      )}
+
+      {started && (
+        <button
+          className="film-mute"
+          onClick={() => setMuted((m) => !m)}
+          aria-label={muted ? "Unmute" : "Mute"}
+        >
+          {muted ? "🔇" : "🔊"}
+        </button>
+      )}
+
+      <audio ref={audioRef} src="/audio/high-on-you.mp3" preload="auto" loop />
     </section>
   );
 }
