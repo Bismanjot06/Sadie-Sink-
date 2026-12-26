@@ -136,7 +136,7 @@ export default function UpsideDown() {
             </p>
           </div>
           <div className="dark__stat">
-            <p className="dark__stat-num font-display">5</p>
+            <p className="dark__stat-num font-display">4</p>
             <p className="dark__stat-label mono">
               Seasons as Max Mayfield ·
               <br />

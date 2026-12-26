@@ -8,11 +8,11 @@ export const chapters = [
 
 export const roles = [
   "Max Mayfield",
-  "Ellie",
+  "Ellie Sarsfield",
   "Ziggy Berman",
-  "Regan Abbott",
+  "All Too Well",
+  "Annie · Broadway",
+  "Tess DeNunzio",
   "O’Dessa",
-  "Duffy",
-  "Brand New Day",
   "One red-headed wonder",
 ];

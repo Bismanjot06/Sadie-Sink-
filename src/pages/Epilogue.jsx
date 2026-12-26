@@ -60,26 +60,27 @@ export default function Epilogue() {
       </header>
 
       <div className="max-w-shell mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-        <Reveal className="gallery__item" y={50}>
-          <span className="gallery__frame gallery__frame--arch">
+        <Reveal y={50} className="group">
+          <span className="gallery__frame block aspect-[3/2] max-w-[500px] mx-auto rounded-xl overflow-hidden shadow-2xl border border-[rgba(165,132,76,0.25)]">
             <img
               src="/images/opt/tl-new.jpg"
-              alt="Sadie Sink at a press event for her 2026 Marvel debut"
+              alt="Sadie Sink at a press event"
               loading="lazy"
               width="720"
               height="480"
+              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
           </span>
-          <figcaption className="figcap mono">
-            2026 · Marvel — a redhead walks into the MCU
+          <figcaption className="figcap mono text-center mt-3">
+            Press · a portrait through time
           </figcaption>
         </Reveal>
 
         <div>
           <Reveal as="p" className="prologue__text">
-            Brenham to Broadway to Hawkins… and now, beyond. The 2026 debut kept
-            its secret until opening night — a fitting trick for an actress who
-            has always been most herself as somebody else.
+            Brenham to Broadway to Hawkins… and beyond. From Venice's red carpet to
+            Berlin's indie scene — a fitting journey for an actress who has always been
+            most herself as somebody else.
           </Reveal>
           <Reveal as="p" className="prologue__text" delay={0.08} style={{ marginTop: 22 }}>
             Whatever the role, the tell is the same: a steadiness, a defiance, a

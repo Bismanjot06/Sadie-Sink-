@@ -43,15 +43,15 @@ export default function Prologue() {
           <Reveal as="p" className="prologue__drop font-display" y={40}>
             <span className="prologue__dropcap font-display">T</span>exas gives its
             girls strong jaws and strong winds. Brenham gave the world a redhead
-            with a runway stride and a lion’s steadiness — a girl who, at seven
+            with a runway stride and a lion’s steadiness — a girl who, at ten
             years old, stood on a Broadway stage in <em>Annie</em> and decided,
             quite simply, that this was the life she was meant to live.
           </Reveal>
 
           <Reveal as="p" className="prologue__text" delay={0.05}>
             The career that followed reads less like a biography and more like a
-            fever-dream filmography: a shaved-headed guerrilla in a horror
-            trilogy, a hearing-impaired daughter in a monster movie, a daughter
+            fever-dream filmography: a fierce summer camp survivor in a horror
+            trilogy, the heartbreak of an autumn scarf in a ten-minute film, a daughter
             clawing at her father in a Venice drama — and, of course, the tomboy
             with the Walkman who runs uphill into a storm.
           </Reveal>
@@ -68,7 +68,7 @@ export default function Prologue() {
             <p className="dossier__title mono">The dossier</p>
             <div className="dossier__row">
               <span>Name</span>
-              <b>Elizabeth Sadie Sink</b>
+              <b>Sadie Elizabeth Sink</b>
             </div>
             <div className="dossier__row">
               <span>Born</span>
@@ -80,15 +80,15 @@ export default function Prologue() {
             </div>
             <div className="dossier__row">
               <span>Known for</span>
-              <b>Stranger Things · The Whale</b>
+              <b>Stranger Things · The Whale · Fear Street</b>
             </div>
             <div className="dossier__row">
               <span>Trademark</span>
               <b>The red, the defiance, the quiet</b>
             </div>
             <div className="dossier__row">
-              <span>Also behind the lens</span>
-              <b>A quiet photographer</b>
+              <span>Siblings</span>
+              <b>Four — Mitchell, Spencer, Caleb, Jacey</b>
             </div>
           </Reveal>
         </div>
@@ -121,7 +121,7 @@ export default function Prologue() {
 
           <div>
             <Reveal as="p" className="prologue__text">
-              Before the monsters, before the Marvel, there was a rehearsal room.
+              Before the monsters, before the red carpets, there was a rehearsal room.
               Sadie Sink learned the craft the old way — eight shows a week, a
               call sheet at dawn, and the quiet discipline of knowing your light
               cue by heart.

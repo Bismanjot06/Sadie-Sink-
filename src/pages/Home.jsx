@@ -15,7 +15,7 @@ import { chapters } from "../lib/chapters";
 const HomeScene = lazy(() => import("../components/HomeScene"));
 
 const BEATS = [
-  "Elizabeth Sadie Sink",
+  "Sadie Elizabeth Sink",
   "Brenham, Texas — 2002",
   "Broadway, before she was twelve",
   "Hawkins — and the world leaned in",
@@ -25,7 +25,7 @@ const CAREER = [
   {
     year: "2012",
     title: "Annie · Broadway",
-    text: "A seven-year-old from Brenham steps onto a Broadway stage and decides, quietly, that this is the life. The first transfer of self.",
+    text: "A ten-year-old from Brenham steps onto a Broadway stage and decides, quietly, that this is the life. The first transfer of self.",
     img: "tl-photo-885.jpg",
   },
   {
@@ -41,9 +41,9 @@ const CAREER = [
     img: "tl-photo-904.jpg",
   },
   {
-    year: "2026",
-    title: "The MCU · Brand New Day",
-    text: "A redhead walks into the Marvel Cinematic Universe, the role a mystery until opening night. Brenham to Broadway to beyond.",
+    year: "2023",
+    title: "Berlin Nobody · & Beyond",
+    text: "From Venice to Berlin — proving that the theatre kid from Brenham could carry any room, any country, any genre. The reel keeps rolling.",
     img: "tl-new.jpg",
   },
 ];
@@ -143,42 +143,51 @@ export default function Home() {
 
         <div className="max-w-shell mx-auto space-y-24">
           {CAREER.map((c, i) => (
-            <Reveal
-              key={c.year}
-              y={50}
-              className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center"
-            >
-              <div className={i % 2 === 1 ? "md:order-2" : ""}>
-                <span
-                  className={`gallery__frame block max-w-[420px] mx-auto aspect-[4/5] ${
-                    i % 2 === 1 ? "gallery__frame--wide" : "gallery__frame--arch"
-                  }`}
+            <div key={c.year}>
+              <Reveal
+                y={50}
+                className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center"
+              >
+                <div className={i % 2 === 1 ? "md:order-2" : ""}>
+                  <span
+                    className="gallery__frame block max-w-[480px] mx-auto aspect-[3/2] rounded-xl overflow-hidden shadow-2xl border border-[rgba(165,132,76,0.25)] group"
+                  >
+                    <img
+                      src={`/images/opt/${c.img}`}
+                      alt={`${c.title}`}
+                      loading="lazy"
+                      width="1000"
+                      height="700"
+                      className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                  </span>
+                </div>
+                <div className={i % 2 === 1 ? "md:order-1" : ""}>
+                  <p className="font-mono text-gold text-sm tracking-[0.3em] uppercase">
+                    {c.year}
+                  </p>
+                  <h3
+                    className="font-display"
+                    style={{ fontSize: "clamp(28px,3.4vw,48px)", marginTop: 10, lineHeight: 1.1 }}
+                  >
+                    {c.title}
+                  </h3>
+                  <p className="prologue__text" style={{ marginTop: 18 }}>
+                    {c.text}
+                  </p>
+                </div>
+              </Reveal>
+              {i < CAREER.length - 1 && (
+                <div
+                  className="flex items-center justify-center gap-4 pt-16 md:pt-20 opacity-50"
+                  aria-hidden="true"
                 >
-                  <img
-                    src={`/images/opt/${c.img}`}
-                    alt={`${c.title}`}
-                    loading="lazy"
-                    width="1000"
-                    height="700"
-                    className="w-full h-full object-cover"
-                  />
-                </span>
-              </div>
-              <div className={i % 2 === 1 ? "md:order-1" : ""}>
-                <p className="font-mono text-gold text-sm tracking-[0.3em] uppercase">
-                  {c.year}
-                </p>
-                <h3
-                  className="font-display"
-                  style={{ fontSize: "clamp(28px,3.4vw,48px)", marginTop: 10, lineHeight: 1.1 }}
-                >
-                  {c.title}
-                </h3>
-                <p className="prologue__text" style={{ marginTop: 18 }}>
-                  {c.text}
-                </p>
-              </div>
-            </Reveal>
+                  <span className="h-px w-20 md:w-32 bg-gradient-to-r from-transparent to-gold" />
+                  <span className="font-mono text-gold text-xs">✦</span>
+                  <span className="h-px w-20 md:w-32 bg-gradient-to-l from-transparent to-gold" />
+                </div>
+              )}
+            </div>
           ))}
         </div>
       </section>
@@ -195,22 +204,22 @@ export default function Home() {
           <span className="chapter__rule" />
         </header>
 
-        <div className="max-w-shell mx-auto grid grid-cols-2 md:grid-cols-3 gap-6">
+        <div className="max-w-shell mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
           {BEAUTY.map((b, i) => (
             <Reveal
               key={b.img}
-              className="gallery__item"
+              className="group"
               y={50}
               delay={(i % 3) * 0.08}
             >
               <span
                 className={`gallery__frame block mx-auto ${
                   b.arch
-                    ? "gallery__frame--arch aspect-[3/4] max-w-[300px]"
+                    ? "gallery__frame--arch aspect-[3/4] max-w-[340px]"
                     : b.wide
-                    ? "gallery__frame--wide aspect-[4/3] max-w-[420px]"
-                    : "aspect-[4/5] max-w-[340px]"
-                }`}
+                    ? "aspect-[4/3] max-w-[420px] rounded-xl"
+                    : "aspect-[3/4] max-w-[340px] rounded-xl"
+                } overflow-hidden shadow-xl border border-[rgba(165,132,76,0.18)] transition-all duration-500 group-hover:border-[rgba(165,132,76,0.45)] group-hover:shadow-2xl`}
               >
                 <img
                   src={`/images/opt/${b.img}`}
@@ -218,10 +227,10 @@ export default function Home() {
                   loading="lazy"
                   width="900"
                   height="1200"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />
               </span>
-              <figcaption className="figcap mono">{b.cap}</figcaption>
+              <figcaption className="figcap mono text-center mt-3">{b.cap}</figcaption>
             </Reveal>
           ))}
         </div>
@@ -279,43 +288,43 @@ export default function Home() {
             <span className="gallery__frame block aspect-[16/10] max-w-[560px] mx-auto">
               <img
                 src="/images/opt/tl-new.jpg"
-                alt="Sadie Sink at a press event for her 2026 Marvel debut"
+                alt="Sadie Sink at a press event"
                 loading="lazy"
                 width="720"
                 height="480"
                 className="w-full h-full object-cover"
               />
             </span>
-            <figcaption className="figcap mono">2026 · Marvel debut — press line</figcaption>
+            <figcaption className="figcap mono">Press · a new chapter begins</figcaption>
           </Reveal>
 
-          <div className="md:col-span-5 grid grid-cols-2 md:grid-cols-1 gap-6">
-            <Reveal className="gallery__item" y={50} delay={0.08}>
-              <span className="gallery__frame block aspect-[4/3] max-w-[300px] mx-auto">
+          <div className="md:col-span-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-6">
+            <Reveal y={50} delay={0.08} className="group">
+              <span className="gallery__frame block aspect-[3/4] max-w-[320px] mx-auto rounded-xl overflow-hidden shadow-xl border border-[rgba(165,132,76,0.2)]">
                 <img
                   src="/images/opt/gal-paleyfest.jpg"
                   alt="Sadie Sink at PaleyFest 2018 with the Stranger Things cast"
                   loading="lazy"
                   width="1000"
                   height="1333"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
               </span>
-              <figcaption className="figcap mono">2018 · PaleyFest — the Hawkins family</figcaption>
+              <figcaption className="figcap mono text-center md:text-left mt-2">2018 · PaleyFest — the Hawkins family</figcaption>
             </Reveal>
 
-            <Reveal className="gallery__item" y={50} delay={0.16}>
-              <span className="gallery__frame block aspect-[4/3] max-w-[300px] mx-auto">
+            <Reveal y={50} delay={0.16} className="group">
+              <span className="gallery__frame block aspect-[3/2] max-w-[360px] mx-auto rounded-xl overflow-hidden shadow-xl border border-[rgba(165,132,76,0.2)]">
                 <img
                   src="/images/opt/gal-881.jpg"
                   alt="Sadie Sink posing for a photocall"
                   loading="lazy"
                   width="1200"
                   height="800"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
               </span>
-              <figcaption className="figcap mono">Press · a photocall, mid-laugh</figcaption>
+              <figcaption className="figcap mono text-center md:text-left mt-2">Press · a photocall, mid-laugh</figcaption>
             </Reveal>
           </div>
         </div>
