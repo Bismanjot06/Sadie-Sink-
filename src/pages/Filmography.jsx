@@ -498,6 +498,8 @@ export default function Filmography() {
   const audioRef = useRef(null);
   const containerRef = useRef(null);
   const galleryRef = useRef(null);
+  const introTimerRef = useRef(null);
+  const introFinishedRef = useRef(false);
 
   // Experience state machine
   const [started, setStarted] = useState(false);
@@ -524,6 +526,7 @@ export default function Filmography() {
     a.addEventListener("loadedmetadata", onMeta);
     return () => {
       a.removeEventListener("loadedmetadata", onMeta);
+      if (introTimerRef.current) clearInterval(introTimerRef.current);
       a.pause();
     };
   }, []);
@@ -592,6 +595,8 @@ export default function Filmography() {
   // Begin Cinema Experience with Dramatic Intro
   const startCinema = () => {
     const a = audioRef.current;
+    if (introTimerRef.current) clearInterval(introTimerRef.current);
+    introFinishedRef.current = false;
     setStarted(true);
     setIntroActive(true);
     setIntroCountdown(3);
@@ -606,8 +611,12 @@ export default function Filmography() {
       if (unlock && unlock.then) {
         unlock
           .then(() => {
-            a.pause();
-            a.currentTime = START;
+            // A slow media load can resolve this warm-up after the countdown
+            // has already started playback. Never pause that real playback.
+            if (!introFinishedRef.current) {
+              a.pause();
+              a.currentTime = START;
+            }
           })
           .catch((err) => console.warn("Audio unlock pending:", err));
       }
@@ -615,12 +624,14 @@ export default function Filmography() {
 
     // Countdown sequence (3 -> 2 -> 1 -> Action!)
     let count = 3;
-    const interval = setInterval(() => {
+    introTimerRef.current = setInterval(() => {
       count -= 1;
       if (count > 0) {
         setIntroCountdown(count);
       } else {
-        clearInterval(interval);
+        clearInterval(introTimerRef.current);
+        introTimerRef.current = null;
+        introFinishedRef.current = true;
         setIntroActive(false);
         if (a) {
           a.currentTime = START;
@@ -633,6 +644,11 @@ export default function Filmography() {
   // Skip Intro directly into playback
   const skipIntro = () => {
     const a = audioRef.current;
+    if (introTimerRef.current) {
+      clearInterval(introTimerRef.current);
+      introTimerRef.current = null;
+    }
+    introFinishedRef.current = true;
     setIntroActive(false);
     if (a) {
       a.currentTime = START;
