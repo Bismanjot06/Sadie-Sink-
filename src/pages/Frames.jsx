@@ -1,4 +1,5 @@
 import Reveal from "../components/Reveal";
+import { asset } from "../lib/assets";
 
 const ITEMS = [
   { cls: "gallery__item--tall", frame: "gallery__frame--arch", img: "gal-portrait-1.jpg", cap: "001 · Portrait — G. Skidmore · CC BY-SA 3.0", w: 900, h: 1200 },
@@ -40,7 +41,7 @@ export default function Frames() {
           <Reveal key={it.img} className={`gallery__item ${it.cls}`} y={56}>
             <span className={`gallery__frame ${it.frame || ""}`}>
               <img
-                src={`/images/opt/${it.img}`}
+                src={asset(`images/opt/${it.img}`)}
                 alt={it.cap}
                 loading="lazy"
                 width={it.w}
@@ -56,7 +57,7 @@ export default function Frames() {
           {NOTES.map((n) => (
             <figure className="gallery__note" key={n.img}>
               <span className="gallery__note-img">
-                <img src={`/images/opt/${n.img}`} alt={n.cap} loading="lazy" />
+                <img src={asset(`images/opt/${n.img}`)} alt={n.cap} loading="lazy" />
               </span>
               <figcaption className="figcap mono">{n.cap}</figcaption>
             </figure>
@@ -69,7 +70,7 @@ export default function Frames() {
           <Reveal className="md:col-span-7" y={50}>
             <span className="gallery__frame gallery__frame--wide">
               <img
-                src="/images/opt/note-venice.jpg"
+                src={asset("images/opt/note-venice.jpg")}
                 alt="Sadie Sink at the Venice International Film Festival"
                 loading="lazy"
                 width="700"

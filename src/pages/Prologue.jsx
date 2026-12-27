@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Reveal from "../components/Reveal";
+import { asset } from "../lib/assets";
 
 const VH = typeof window !== "undefined" ? window.innerHeight : 800;
 
@@ -26,7 +27,7 @@ export default function Prologue() {
         <Reveal className="prologue__fig" y={60}>
           <span className="prologue__frame" id="prologueFrame" ref={frameRef}>
             <motion.img
-              src="/images/opt/prologue.jpg"
+              src={asset("images/opt/prologue.jpg")}
               alt="Portrait of Sadie Sink in an elegant black dress"
               loading="lazy"
               width="1100"
@@ -107,7 +108,7 @@ export default function Prologue() {
           <Reveal className="prologue__fig" y={56}>
             <span className="prologue__frame">
               <img
-                src="/images/opt/gal-portrait-1.jpg"
+                src={asset("images/opt/gal-portrait-1.jpg")}
                 alt="Studio portrait of Sadie Sink"
                 loading="lazy"
                 width="900"

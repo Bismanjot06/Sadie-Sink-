@@ -11,6 +11,7 @@ import { Link } from "react-router-dom";
 import Marquee from "../components/Marquee";
 import Reveal from "../components/Reveal";
 import { chapters } from "../lib/chapters";
+import { asset } from "../lib/assets";
 
 const HomeScene = lazy(() => import("../components/HomeScene"));
 
@@ -80,37 +81,37 @@ export default function Home() {
       <section className="banner" id="top">
         <div className="banner__collage" aria-hidden="true">
           <figure className="banner__photo banner__photo--a">
-            <img src="/images/opt/2286395.webp" alt="" loading="eager" width="900" height="1200" />
+            <img src={asset("images/opt/2286395.webp")} alt="" loading="eager" width="900" height="1200" />
           </figure>
           <figure className="banner__photo banner__photo--b">
-            <img src="/images/opt/3c090ad11d82e9f63225c6fd183464e7.webp" alt="" loading="lazy" width="900" height="1200" />
+            <img src={asset("images/opt/3c090ad11d82e9f63225c6fd183464e7.webp")} alt="" loading="lazy" width="900" height="1200" />
           </figure>
           <figure className="banner__photo banner__photo--c">
-            <img src="/images/opt/eeb0db2b0043c5aea0dd1f1477f2d6b8.webp" alt="" loading="lazy" width="900" height="1200" />
+            <img src={asset("images/opt/eeb0db2b0043c5aea0dd1f1477f2d6b8.webp")} alt="" loading="lazy" width="900" height="1200" />
           </figure>
           <figure className="banner__photo banner__photo--d">
-            <img src="/images/opt/f276641c1a456b30e35466eaf9ed4441.webp" alt="" loading="lazy" width="900" height="1200" />
+            <img src={asset("images/opt/f276641c1a456b30e35466eaf9ed4441.webp")} alt="" loading="lazy" width="900" height="1200" />
           </figure>
           <figure className="banner__photo banner__photo--e">
-            <img src="/images/opt/wp11854385.webp" alt="" loading="lazy" width="900" height="1200" />
+            <img src={asset("images/opt/wp11854385.webp")} alt="" loading="lazy" width="900" height="1200" />
           </figure>
           <figure className="banner__photo banner__photo--f">
-            <img src="/images/opt/25a10b7dbe0b7146c2e976cc873aa7af.jpg" alt="" loading="lazy" width="900" height="1200" />
+            <img src={asset("images/opt/25a10b7dbe0b7146c2e976cc873aa7af.jpg")} alt="" loading="lazy" width="900" height="1200" />
           </figure>
           <figure className="banner__photo banner__photo--g">
-            <img src="/images/opt/4a060ab6ddd2bf322168896d9f4c0ec5.jpg" alt="" loading="lazy" width="900" height="1200" />
+            <img src={asset("images/opt/4a060ab6ddd2bf322168896d9f4c0ec5.jpg")} alt="" loading="lazy" width="900" height="1200" />
           </figure>
           <figure className="banner__photo banner__photo--h">
-            <img src="/images/opt/68412f62dac7be9d3328771c93988f22.jpg" alt="" loading="lazy" width="900" height="1200" />
+            <img src={asset("images/opt/68412f62dac7be9d3328771c93988f22.jpg")} alt="" loading="lazy" width="900" height="1200" />
           </figure>
           <figure className="banner__photo banner__photo--i">
-            <img src="/images/opt/cd82b5748118acc3fc0f48f8069fec8b.jpg" alt="" loading="lazy" width="900" height="1200" />
+            <img src={asset("images/opt/cd82b5748118acc3fc0f48f8069fec8b.jpg")} alt="" loading="lazy" width="900" height="1200" />
           </figure>
           <figure className="banner__photo banner__photo--j">
-            <img src="/images/opt/aed89e74730e9370753e67c85d0bf9ff.jpg" alt="" loading="lazy" width="900" height="1200" />
+            <img src={asset("images/opt/aed89e74730e9370753e67c85d0bf9ff.jpg")} alt="" loading="lazy" width="900" height="1200" />
           </figure>
           <figure className="banner__photo banner__photo--k">
-            <img src="/images/opt/d3a8550f76e2f9df7c2a8248ee0db335.jpg" alt="" loading="lazy" width="900" height="1200" />
+            <img src={asset("images/opt/d3a8550f76e2f9df7c2a8248ee0db335.jpg")} alt="" loading="lazy" width="900" height="1200" />
           </figure>
         </div>
 
@@ -153,7 +154,7 @@ export default function Home() {
                     className="gallery__frame block max-w-[480px] mx-auto aspect-[3/2] rounded-xl overflow-hidden shadow-2xl border border-[rgba(165,132,76,0.25)] group"
                   >
                     <img
-                      src={`/images/opt/${c.img}`}
+                      src={asset(`images/opt/${c.img}`)}
                       alt={`${c.title}`}
                       loading="lazy"
                       width="1000"
@@ -222,7 +223,7 @@ export default function Home() {
                 } overflow-hidden shadow-xl border border-[rgba(165,132,76,0.18)] transition-all duration-500 group-hover:border-[rgba(165,132,76,0.45)] group-hover:shadow-2xl`}
               >
                 <img
-                  src={`/images/opt/${b.img}`}
+                  src={asset(`images/opt/${b.img}`)}
                   alt={b.cap}
                   loading="lazy"
                   width="900"
@@ -287,7 +288,7 @@ export default function Home() {
           <Reveal className="md:col-span-7" y={50}>
             <span className="gallery__frame block aspect-[16/10] max-w-[560px] mx-auto">
               <img
-                src="/images/opt/tl-new.jpg"
+                src={asset("images/opt/tl-new.jpg")}
                 alt="Sadie Sink at a press event"
                 loading="lazy"
                 width="720"
@@ -302,7 +303,7 @@ export default function Home() {
             <Reveal y={50} delay={0.08} className="group">
               <span className="gallery__frame block aspect-[3/4] max-w-[320px] mx-auto rounded-xl overflow-hidden shadow-xl border border-[rgba(165,132,76,0.2)]">
                 <img
-                  src="/images/opt/gal-paleyfest.jpg"
+                  src={asset("images/opt/gal-paleyfest.jpg")}
                   alt="Sadie Sink at PaleyFest 2018 with the Stranger Things cast"
                   loading="lazy"
                   width="1000"
@@ -316,7 +317,7 @@ export default function Home() {
             <Reveal y={50} delay={0.16} className="group">
               <span className="gallery__frame block aspect-[3/2] max-w-[360px] mx-auto rounded-xl overflow-hidden shadow-xl border border-[rgba(165,132,76,0.2)]">
                 <img
-                  src="/images/opt/gal-881.jpg"
+                  src={asset("images/opt/gal-881.jpg")}
                   alt="Sadie Sink posing for a photocall"
                   loading="lazy"
                   width="1200"

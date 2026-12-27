@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useCallback, useMemo } from "react";
+import { asset } from "../lib/assets";
 
 // ── WORD-BY-WORD TIMED LYRICS (song starts 1:43 = 103s) ─────
 // each word has its exact timestamp (seconds) from the audio
@@ -946,7 +947,7 @@ export default function Filmography() {
       `}</style>
 
       {/* ── AUDIO ELEMENT ───────────────────────────────────────────── */}
-      <audio ref={audioRef} src="/audio/high-on-you.mp3" preload="auto" />
+      <audio ref={audioRef} src={asset("audio/high-on-you.mp3")} preload="auto" />
 
       {/* ── CINEMATIC LETTERBOX BARS (2.39:1 Anamorphic Look) ────────── */}
       {started && !finished && (
@@ -1203,7 +1204,7 @@ export default function Filmography() {
             style={{
               position: "absolute",
               inset: 0,
-              backgroundImage: `url(/images/opt/${IMAGES[0]})`,
+              backgroundImage: `url(${asset(`images/opt/${IMAGES[0]}`)})`,
               backgroundSize: "cover",
               backgroundPosition: "center",
               filter: "blur(40px) brightness(0.2) saturate(1.3)",
@@ -1524,7 +1525,7 @@ export default function Filmography() {
                   style={{
                     position: "absolute",
                     inset: 0,
-                    backgroundImage: `url(/images/opt/${imgName})`,
+                    backgroundImage: `url(${asset(`images/opt/${imgName}`)})`,
                     backgroundSize: "cover",
                     backgroundPosition: "center",
                     filter: "blur(44px) brightness(0.2) saturate(1.4)",
@@ -1644,11 +1645,8 @@ export default function Filmography() {
                 >
                   {/* The Image with subtle Ken Burns drift */}
                   <img
-                    src={`/images/opt/${IMAGES[activeLineIdx % IMAGES.length]}`}
+                    src={asset(`images/opt/${IMAGES[activeLineIdx % IMAGES.length]}`)}
                     alt={`Sadie Sink scene ${activeLineIdx + 1}`}
-                    onError={(e) => {
-                      e.currentTarget.src = `/images/${IMAGES[activeLineIdx % IMAGES.length]}`;
-                    }}
                     style={{
                       width: "100%",
                       height: "100%",
@@ -2190,12 +2188,9 @@ export default function Filmography() {
                       }}
                     >
                       <img
-                        src={`/images/opt/${imgName}`}
+                        src={asset(`images/opt/${imgName}`)}
                         alt=""
                         loading="lazy"
-                        onError={(e) => {
-                          e.currentTarget.src = `/images/${imgName}`;
-                        }}
                         style={{
                           width: "100%",
                           height: "auto",

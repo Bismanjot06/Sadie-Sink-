@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import Reveal from "../components/Reveal";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { asset } from "../lib/assets";
 
 export default function Epilogue() {
   const ref = useRef(null);
@@ -63,7 +64,7 @@ export default function Epilogue() {
         <Reveal y={50} className="group">
           <span className="gallery__frame block aspect-[3/2] max-w-[500px] mx-auto rounded-xl overflow-hidden shadow-2xl border border-[rgba(165,132,76,0.25)]">
             <img
-              src="/images/opt/tl-new.jpg"
+              src={asset("images/opt/tl-new.jpg")}
               alt="Sadie Sink at a press event"
               loading="lazy"
               width="720"
